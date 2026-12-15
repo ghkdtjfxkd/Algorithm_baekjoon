@@ -12,17 +12,11 @@ class Solution {
             boolean isCommon = true;
             for(int j = 1; j < strs.length; j++) {
                 if(strs[j].charAt(i) != cur) {
-                    isCommon = false;
-                    break;
+                    return strs[0].substring(0, i);
                 } 
             }
-
-            if(isCommon) {
-                ans += cur;
-            } else {
-                break;
-            }
         }
-        return ans;
+
+        return strs[0].substring(0, sLen);
     }
 }
