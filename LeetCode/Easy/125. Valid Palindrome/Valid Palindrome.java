@@ -1,16 +1,30 @@
 class Solution {
     public boolean isPalindrome(String s) {
         String lowercase = s.toLowerCase();
-        StringBuilder sb = new StringBuilder();
+        int start = 0;
+        int end = s.length() - 1;
 
-        for(char c : lowercase.toCharArray()) {
-            if(!Character.isLetterOrDigit(c)) continue;
-            sb.append(c);
+        while (start < end) {
+            if(!Character.isLetterOrDigit(s.charAt(start))) {
+                start++;
+                continue;
+            }
+
+            if(!Character.isLetterOrDigit(s.charAt(end))) {
+                end--;
+                continue;
+            }
+
+            if(Character.toLowerCase(s.charAt(start)) == Character.toLowerCase(s.charAt(end))){
+                end--;
+                start++;
+                continue;
+            }
+
+            return false;
         }
-
-        String straight = sb.toString();
-        String reverse = sb.reverse().toString();
         
-        return straight.equals(reverse);
+        
+        return true;
     }
 }
