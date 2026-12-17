@@ -6,11 +6,12 @@ class Solution {
         for(int i : nums) count.merge(i, 1, Integer::sum);
         
         PriorityQueue<int[]> pq = new PriorityQueue<>(
-            (a, b) -> b[1] - a[1]
+            (a, b) -> a[1] - b[1]
         );
 
         for(int i : count.keySet()) {
             pq.offer(new int[] {i , count.get(i)});
+            if(pq.size() > k) pq.poll();
         }
 
         int[] ans = new int[k];

@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 47.4 MB (Beats 16.01%), 시간: 12 ms (Beats 87.37%), 언어: Java
+메모리: 47.4 MB (Beats 16.01%), 시간: 11 ms (Beats 96.96%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Array, Hash Table, Divide and Conquer, Sorting, Heap (Priority Queue), Bucket So
 
 ### 제출 일자
 
-2026년 12월 17일 20:02:10
+2026년 12월 17일 20:06:37
 
 > 출처: LeetCode, https://leetcode.com/
