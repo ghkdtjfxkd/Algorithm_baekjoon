@@ -3,26 +3,26 @@ class Solution {
         int n = matrix.length;
         int m = matrix[0].length;
 
-        Deque<int[]> q = new ArrayDeque<>();
+        Set<Integer> rs = new HashSet<>();
+        Set<Integer> cs = new HashSet<>();
         for(int i = 0; i < n; i++) {
             for(int j = 0; j < m; j++) {
-                if(matrix[i][j] == 0) q.add(new int[] {i, j});
+                if(matrix[i][j] == 0) {
+                    rs.add(i);
+                    cs.add(j);
+                }
             }
         }
 
-        while(!q.isEmpty()) {
-            int[] cur = q.poll();
-            int cr = cur[0];
-            int cc = cur[1];
-
-            for(int i = 0; i < n; i++) {
-                if(matrix[i][cc] == 0) continue;
-                matrix[i][cc] = 0;
-            }
-
+        for(int r : rs) {
             for(int i = 0; i < m; i++) {
-                if(matrix[cr][i] == 0) continue;
-                matrix[cr][i] = 0;
+                matrix[r][i] = 0;
+            }
+        }
+
+        for(int c : cs) {
+            for(int i = 0; i < n; i++) {
+                matrix[i][c] = 0;
             }
         }
     }
