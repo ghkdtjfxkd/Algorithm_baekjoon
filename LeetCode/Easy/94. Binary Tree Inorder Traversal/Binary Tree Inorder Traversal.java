@@ -25,11 +25,8 @@ class Solution {
 
     void travel(TreeNode root) {
         if(root == null) return;
-
-        if(root.left != null) {
-            travel(root.left);
-        } 
-
+        
+        travel(root.left);
         ans.add(root.val);
         travel(root.right);
     }
