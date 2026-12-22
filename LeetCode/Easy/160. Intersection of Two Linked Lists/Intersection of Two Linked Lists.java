@@ -9,37 +9,23 @@
  *     }
  * }
  */
+import java.util.*;
 public class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
-
-
         ListNode curA = headA;
         ListNode curB = headB;
-
-        ListNode initA = headA;
-        ListNode initB = headB;
     
-        ListNode intersected = null;
-
+        Set<ListNode> set = new HashSet<>();
         while(curA != null) {
-
-            while(curB != null) {
-
-                if(curB == curA) {
-                    intersected = curB;
-                    break;
-                } 
-
-                curB = curB.next;
-            }
-
-            if(intersected != null) {
-                break;
-            }
+            set.add(curA);
             curA = curA.next;
-            curB = initB;
         }
 
-        return intersected;
+        while(curB != null) {
+            if(set.contains(curB)) return curB;
+            curB = curB.next;
+        }
+
+        return null;
     }
 }
