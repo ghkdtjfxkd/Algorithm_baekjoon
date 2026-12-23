@@ -1,20 +1,18 @@
 class Solution {
     public int mySqrt(int x) {
-        if(x == 0 || x == 1) return x;
+        int l = 0; 
+        int r = x;
 
-        int start = 0;
-        int end = x;
-        int ans = 0;
-        while(start <= end) {
-            int mid = (start + end) / 2;
+        while(l < r) {
+            int mid = (l + r + 1) >>> 1;
 
-            if((long)mid * mid > x) {
-                end = mid - 1;
+            if((long) mid * mid > x) {
+                r = mid - 1;
             } else {
-                ans = mid;
-                start = mid + 1;
+                l = mid;
             }
         }
-        return ans;
+        
+        return l;
     }
 }
