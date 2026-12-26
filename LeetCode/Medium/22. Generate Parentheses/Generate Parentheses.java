@@ -1,11 +1,11 @@
 import java.util.*;
 
 class Solution {
-    Set<String> set = new HashSet<>();
+    List<String> set = new ArrayList<>();
 
     public List<String> generateParenthesis(int n) {
         backtracking("(", 1, 0, n);
-        return set.stream().toList();
+        return set;
     }
 
     void backtracking(String cur, int left, int right, int n) {
