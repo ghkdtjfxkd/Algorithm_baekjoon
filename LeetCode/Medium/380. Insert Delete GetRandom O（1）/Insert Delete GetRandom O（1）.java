@@ -3,39 +3,45 @@ import java.util.*;
 class RandomizedSet {
 
     Map<Integer, Integer> idxMap;
-    List<Integer> keys;
-    Random random = new Random();
+    List<Integer> vals;
+    Random ran;
+
     public RandomizedSet() {
         idxMap = new HashMap<>();
-        keys = new ArrayList<>();
+        vals = new ArrayList<>();
+        ran = new Random();
     }
     
     public boolean insert(int val) {
         if(idxMap.containsKey(val)) {
             return false;
+        } else {
+            vals.add(val);
+            idxMap.put(val, vals.size() - 1);
+            return true;
         }
-        idxMap.put(val, keys.size());
-        keys.add(val);
-        return true;
     }
     
     public boolean remove(int val) {
         if(!idxMap.containsKey(val)) {
             return false;
-        }
-        int idx = idxMap.get(val);
-        int last = keys.get(keys.size() - 1);
+        } else {
+            int idx = idxMap.get(val);
+            int last = vals.getLast();
 
-        keys.set(idx, last);     
-        idxMap.put(last, idx);   
-        keys.remove(keys.size() - 1);
-        idxMap.remove(val);
-        return true;
+            vals.set(idx, last);
+            idxMap.replace(last, idx);
+            idxMap.remove(val);
+            vals.remove(vals.size() - 1);
+            
+            return true;
+        }
     }
     
     public int getRandom() {
-        int idx = random.nextInt(keys.size());
-        return keys.get(idx);
+        int ranIdx = ran.nextInt(0, vals.size());
+
+        return vals.get(ranIdx);
     }
 }
 
