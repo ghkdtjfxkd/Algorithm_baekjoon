@@ -1,24 +1,31 @@
 class Solution {
-    int nonZeroIdx = 0;
     public void moveZeroes(int[] nums) {
-        nonZeroIdx = 0; // 호출마다 초기화
-        for(int i = 0; i < nums.length; i++) {
-            if(nums[i] == 0) {
-                int nextNonZeroIdx = findFirstOfNonZeroIndex(nums, i + 1);
-                if(nextNonZeroIdx == -1) return;
+        int nxtIdx = nextZeroIdx(0, nums);
+        int idx = 0;
 
-                nums[i] = nums[nextNonZeroIdx];
-                nums[nextNonZeroIdx] = 0;
+        while(idx < nums.length) {
+            int cur = nums[idx];
+
+            if(cur != 0) {
+                if(nxtIdx < idx && nxtIdx > -1) {
+                    int tmp = cur;
+                    nums[idx] = 0;
+                    nums[nxtIdx] = cur;
+                    nxtIdx = nextZeroIdx(nxtIdx + 1, nums);
+                }
             }
+
+            idx++;
         }
     }
 
-    int findFirstOfNonZeroIndex(int[] nums, int startIdx) {
-        for(int i = Math.max(nonZeroIdx + 1, startIdx); i < nums.length; i++) {
-            if(nums[i] != 0) {
-                nonZeroIdx = i;
-                return nonZeroIdx;
+    int nextZeroIdx(int start, int[] nums) {
+        int idx = start;
+        while(idx < nums.length) {
+            if(nums[idx] == 0) {
+                return idx;
             }
+            idx++;
         }
         return -1;
     }
