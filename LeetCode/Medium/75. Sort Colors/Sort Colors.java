@@ -21,7 +21,7 @@ class Solution {
             idx++;
         }
 
-        nxt = nextColorIdx(0, nums, 1);        
+        nxt = nextColorIdx(idx + 1, nums, 1);        
         while(idx < nums.length) {
             if(nxt == -1) break;
 
