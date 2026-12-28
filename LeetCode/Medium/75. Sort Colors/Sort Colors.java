@@ -27,7 +27,7 @@ class Solution {
 
             int cur = nums[idx];
 
-            if(cur != 1 && cur != 0) {
+            if(cur != 1) {
                 int tmp = nums[nxt];
                 nums[nxt] = cur;
                 nums[idx] = tmp;
