@@ -15,29 +15,19 @@
  */
 class Solution {
     public TreeNode sortedArrayToBST(int[] nums) {
-        int rootIdx = (nums.length - 1) / 2;
-
-        TreeNode root = new TreeNode(nums[rootIdx]);
-        arrToBST(nums, root, 0, nums.length - 1);
-        return root;
+        return subTree(0, nums.length - 1, nums);
     }
 
-    void arrToBST(int[] nums, TreeNode root, int start, int end) {
-        if(root == null || start > end) return;
+    TreeNode subTree(int start, int end, int[]nums) {
+        if(start > end) return null;
 
-        int mid = (start + end) / 2;
-        int leftIdx = (start + mid - 1) / 2;
-        int rightIdx = (end + mid + 1) / 2;
-        
-        if(start <= mid - 1) {
-            root.left = new TreeNode(nums[leftIdx]);
-        }
+        int mid = start + (end - start) / 2;
 
-        if(end >= mid + 1) {
-            root.right = new TreeNode(nums[rightIdx]);
-        }
+        TreeNode root = new TreeNode(nums[mid]);
 
-        arrToBST(nums, root.left, start, mid - 1);
-        arrToBST(nums, root.right, mid + 1, end);
+        root.left = subTree(start, mid - 1, nums);
+        root.right = subTree(mid + 1, end, nums);
+
+        return root;
     }
 }
