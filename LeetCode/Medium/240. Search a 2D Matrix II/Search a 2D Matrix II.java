@@ -1,26 +1,24 @@
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
-        int n = matrix.length;
-        int m = matrix[0].length;
+        int row = matrix.length;
+        int col = matrix[0].length;
 
-        int endCol = m - 1;
-        for(int i = m - 1; i >= 0; i--) {
-            if(matrix[0][i] <= target) {
-                endCol = i;
-                break;
-            }
-        }
-
-        int endRow = n - 1;
-        for(int i = n - 1; i >= 0; i--) {
+        for(int i = row - 1; i >= 0; i--) {
             if(matrix[i][0] <= target) {
-                endRow = i;
+                row = i + 1;
                 break;
             }
         }
-        
-        for(int i = 0; i <= endRow; i++) {
-            for(int j = 0; j <= endCol; j++) {
+
+        for(int i = col - 1; i >= 0; i--) {
+            if(matrix[0][i] <= target) {
+                col = i + 1;
+                break;
+            }
+        }
+
+        for(int i = 0; i < row; i++) {
+            for(int j = 0; j < col; j++) {
                 if(matrix[i][j] == target) return true;
             }
         }
