@@ -1,26 +1,28 @@
 import java.util.*;
+
 class Solution {
     public int evalRPN(String[] tokens) {
-        Map<String, BiFunction<Integer ,Integer, Integer>> opers = Map.of(
+        Map<String, BinaryOperator<Integer>> map = Map.of(
             "+", (a, b) -> a + b,
             "-", (a, b) -> a - b,
-            "/", (a, b) -> a / b,
-            "*", (a, b) -> a * b
+            "*", (a, b) -> a * b,
+            "/", (a, b) -> a / b
         );
 
+        int ans = 0;
         Deque<Integer> st = new ArrayDeque<>();
 
-        for(String t : tokens) {
-            if(opers.containsKey(t)) {
-                int after = st.pop();
-                int before = st.pop();
-
-                BiFunction<Integer, Integer, Integer> f = opers.get(t);
-                st.push(f.apply(before, after));
+        for(String s : tokens) {
+            if(!map.containsKey(s)) {
+                st.push(Integer.parseInt(s));
             } else {
-                st.push(Integer.parseInt(t));
+                int second = st.pop();
+                int first = st.pop();
+
+                st.push(map.get(s).apply(first, second));
             }
         }
+
         return st.pop();
     }
 }
