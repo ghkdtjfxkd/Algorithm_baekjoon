@@ -2,24 +2,22 @@ import java.util.*;
 
 class Solution {
     public boolean isValid(String s) {
-        Map<Character, Character> mp = Map.of(
+        Map<Character, Character> map = Map.of(
             '(', ')',
-            '{', '}',
-            '[', ']'
+            '[', ']',
+            '{', '}'
         );
 
         Deque<Character> st = new ArrayDeque<>();
+
         for(char c : s.toCharArray()) {
-            if(mp.keySet().contains(c)) {
+            if(map.containsKey(c)) {
                 st.push(c);
-                continue;
+            } else {
+                if(st.isEmpty() || map.get(st.peek()) != c) return false;
+                st.pop();
             }
-
-            if(st.isEmpty() && mp.values().contains(c)) return false;
-            if(mp.get(st.peek()) != c) return false;
-            st.pop();
         }
-
-        return st.isEmpty() ? true : false;
+        return st.isEmpty();
     }
 }
