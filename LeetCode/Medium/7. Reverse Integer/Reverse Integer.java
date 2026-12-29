@@ -1,26 +1,18 @@
 class Solution {
     public int reverse(int x) {
-        String bit = String.valueOf(x);
+        int ans = 0;
 
-        StringBuilder sb = new StringBuilder();    
+        while(x != 0) {
+            int digit = x % 10;
+            x /= 10;
+
+            if(ans > Integer.MAX_VALUE / 10 || ans < Integer.MIN_VALUE / 10) {
+                return 0;
+            }
+
+            ans = ans * 10 + digit;
+        }
         
-        if(bit.startsWith("-")) {
-            bit = bit.substring(1, bit.length());
-            sb.append("-");
-        }
-
-        for(int i = bit.length() - 1; i >= 0; i--) {
-            sb.append(bit.charAt(i));
-        }
-
-        int answer = 0;
-
-        try {
-            answer = Integer.parseInt(sb.toString());    
-        } catch (NumberFormatException e) {
-            answer = 0;
-        }
-
-        return answer;
+        return ans;
     }
 }
