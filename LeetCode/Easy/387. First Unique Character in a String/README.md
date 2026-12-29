@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 46.4 MB (Beats 56.71%), 시간: 30 ms (Beats 44.93%), 언어: Java
+메모리: 46.2 MB (Beats 82.79%), 시간: 6 ms (Beats 94.66%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Hash Table, String, Queue, Counting
 
 ### 제출 일자
 
-2026년 12월 14일 15:46:10
+2026년 12월 29일 18:40:20
 
 > 출처: LeetCode, https://leetcode.com/
