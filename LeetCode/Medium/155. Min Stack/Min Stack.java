@@ -1,34 +1,36 @@
 import java.util.*;
 
 class MinStack {
-    private Deque<Integer> dq;
-    private Deque<Integer> mins;
-
+    Deque<Integer> st;
+    Map<Integer, Integer> minMap;
     public MinStack() {
-        dq = new ArrayDeque<>();    
-        mins = new ArrayDeque<>();    
+        st = new ArrayDeque<>();
+        minMap = new HashMap<>();
     }
     
     public void push(int value) {
-        if(dq.isEmpty()) {
-            mins.push(value);
+        st.push(value);
+        int cur = st.size();
+        
+        if(cur == 1) {
+            minMap.put(cur, value);
         } else {
-            mins.push(Math.min(mins.peek(), value));
+            minMap.put(cur, Math.min(minMap.get(cur -1), value));
         }
-        dq.push(value);
+         
     }
     
     public void pop() {
-        dq.pop();
-        mins.pop();
+        minMap.remove(st.size());
+        st.pop();
     }
     
     public int top() {
-        return dq.peek();
+        return st.peek();
     }
     
     public int getMin() {
-        return mins.peek();
+        return minMap.get(st.size());
     }
 }
 
