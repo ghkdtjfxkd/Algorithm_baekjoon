@@ -1,38 +1,61 @@
 class Solution {
     public int search(int[] nums, int target) {
-        int start = 0;
-        int end = nums.length - 1;
+        int l = 0;
+        int r = nums.length - 1;
         
-        while(start < end) {
-            int mid = (start + end) / 2;
+        while(l < r) {
+            int mid = l + (r - l) / 2;
 
-            if(nums[mid] > nums[end]) {
-                start = mid + 1;
+            if(nums[mid] > nums[r]) {
+                l = mid + 1;
             } else {
-                end = mid;
+                r = mid;
             }
         }
-        int rotateStart = start;
-    
-        int ans = binarySearch(rotateStart, nums.length - 1, nums, target);
-        return ans != -1 ? ans : binarySearch(0, rotateStart - 1, nums, target);
-    }
+        int start = l; 
+        if(target == nums[start]) return start;
 
-    int binarySearch(int s, int e, int[] nums, int target) {
-        int start = s;
-        int end = e;
+        if(target <= nums[nums.length -1]) {
 
-        while(start < end) {
-            int mid = (start + end) / 2;
+            l = start;
+            r = nums.length - 1;
+            
+            int ans = -1;
+            while(l <= r) {
+                int mid = l + (r - l) / 2;
 
-            if(nums[mid] == target) {
-                return mid;
-            } else if(nums[mid] < target) {
-                start = mid + 1;
-            } else {
-                end = mid - 1;
+                if(nums[mid] == target) {
+                    return mid;
+                } 
+
+                if(nums[mid] > target) {
+                    r = mid - 1;
+                } else {
+                    l = mid + 1;
+                }
             }
+            return ans;
+
+        } else {
+            
+            l = 0;
+            r = start;
+
+            int ans = -1;
+            while(l <= r) {
+                int mid = l + (r - l) / 2;
+
+                if(nums[mid] == target) {
+                    return mid;
+                } 
+
+                if(nums[mid] > target) {
+                    r = mid - 1;
+                } else {
+                    l = mid + 1;
+                }
+            }
+            return ans;
         }
-        return nums[start] == target ? start : -1;
     }
 }
