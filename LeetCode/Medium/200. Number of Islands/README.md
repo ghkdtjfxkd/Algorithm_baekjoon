@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 51.3 MB (Beats 75.46%), 시간: 6 ms (Beats 22.99%), 언어: Java
+메모리: 51.2 MB (Beats 80.57%), 시간: 6 ms (Beats 22.41%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix
 
 ### 제출 일자
 
-2026년 12월 18일 14:13:23
+2026년 12월 29일 19:30:44
 
 > 출처: LeetCode, https://leetcode.com/
