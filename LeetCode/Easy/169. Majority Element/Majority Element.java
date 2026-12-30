@@ -1,6 +1,15 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        Arrays.sort(nums);
-        return nums[nums.length / 2];
+        
+        int cnt = 0;
+        int cur = 0;
+        for(int i : nums) {
+            if(cnt == 0) cur = i;
+
+            if(cur == i) cnt++;
+            else cnt--;
+        }
+
+        return cur;
     }
 }
