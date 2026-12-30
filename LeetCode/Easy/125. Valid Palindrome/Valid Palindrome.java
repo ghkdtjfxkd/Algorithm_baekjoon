@@ -1,29 +1,20 @@
 class Solution {
     public boolean isPalindrome(String s) {
-        int start = 0;
-        int end = s.length() - 1;
+        StringBuilder sb = new StringBuilder();
 
-        while (start < end) {
-            if(!Character.isLetterOrDigit(s.charAt(start))) {
-                start++;
-                continue;
+        for(char c : s.toCharArray()) {
+            if(Character.isLetter(c) || Character.isDigit(c)) {
+                sb.append(c);
             }
-
-            if(!Character.isLetterOrDigit(s.charAt(end))) {
-                end--;
-                continue;
-            }
-
-            if(Character.toLowerCase(s.charAt(start)) == Character.toLowerCase(s.charAt(end))){
-                end--;
-                start++;
-                continue;
-            }
-
-            return false;
         }
-        
-        
+
+        String parsed = sb.toString().toLowerCase();
+        System.out.println(parsed);
+        for(int i = 0; i < parsed.length()/2; i++) {
+            if(parsed.charAt(i) != parsed.charAt(parsed.length() - 1 - i)) return false;
+        }
+
+
         return true;
     }
 }
