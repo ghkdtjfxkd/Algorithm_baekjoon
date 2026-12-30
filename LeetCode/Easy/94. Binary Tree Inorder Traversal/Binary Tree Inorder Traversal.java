@@ -14,20 +14,22 @@
  * }
  */
 class Solution {
-    List<Integer> ans;
     public List<Integer> inorderTraversal(TreeNode root) {
-        ans = new ArrayList<>();
+        List<Integer> ans = new ArrayList<>();
+        Deque<TreeNode> st = new ArrayDeque<>();
+        TreeNode cur = root;
+        
+        while(cur != null || !st.isEmpty()) {
+            while(cur != null) {
+                st.push(cur);
+                cur = cur.left;
+            } 
 
-        traversal(root);
+            cur = st.pop();
+            ans.add(cur.val);
+            cur = cur.right;
+        }
+
         return ans;
     }
-
-    void traversal(TreeNode cur) {
-        if(cur == null) return;
-
-        traversal(cur.left);
-        ans.add(cur.val);
-        traversal(cur.right);
-    }
-
 }
