@@ -9,19 +9,28 @@
  *     }
  * }
  */
-import java.util.*;
-
 public class Solution {
     public boolean hasCycle(ListNode head) {
-        Set<ListNode> visited = new HashSet<>();
-        ListNode cur = head;
-        visited.add(cur);
+        ListNode fix = head;
 
-        while(cur != null) {
-            if(visited.contains(cur.next)) return true;
-            visited.add(cur);
-            cur = cur.next;
+        while(fix != null) {
+
+            if(fix.next == null) return false;
+
+            ListNode slow = fix.next;
+            ListNode fast = fix.next;
+
+            while(slow != null && fast != null) {
+                fast = fast.next;
+                if(fast == null) return false;
+                if(slow == fast) return true;
+                
+                slow = slow.next;
+                fast = fast.next;
+            }
+            fix = fix.next;
         }
+
         return false;
     }
 }
