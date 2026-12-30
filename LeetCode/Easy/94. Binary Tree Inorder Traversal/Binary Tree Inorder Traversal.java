@@ -13,21 +13,21 @@
  *     }
  * }
  */
-import java.util.*;
-
 class Solution {
     List<Integer> ans;
     public List<Integer> inorderTraversal(TreeNode root) {
         ans = new ArrayList<>();
-        travel(root);
+
+        traversal(root);
         return ans;
     }
 
-    void travel(TreeNode root) {
-        if(root == null) return;
-        
-        travel(root.left);
-        ans.add(root.val);
-        travel(root.right);
+    void traversal(TreeNode cur) {
+        if(cur == null) return;
+
+        traversal(cur.left);
+        ans.add(cur.val);
+        traversal(cur.right);
     }
+
 }
