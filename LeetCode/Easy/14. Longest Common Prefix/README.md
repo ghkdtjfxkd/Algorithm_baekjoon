@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 42.5 MB (Beats 76.39%), 시간: 1 ms (Beats 61.33%), 언어: Java
+메모리: 45.7 MB (Beats 5.22%), 시간: 4 ms (Beats 13.07%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Array, String, Trie
 
 ### 제출 일자
 
-2026년 12월 15일 17:59:45
+2026년 12월 30일 18:08:01
 
 > 출처: LeetCode, https://leetcode.com/
