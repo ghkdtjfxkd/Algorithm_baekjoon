@@ -14,27 +14,29 @@
  * }
  */
 import java.util.*;
-
 class Solution {
-    Map<Integer, List<Integer>> levelVals = new LinkedHashMap<>();
-    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
-        traversal(root, 1);
+    Map<Integer, List<Integer>> map = new HashMap<>();
 
-        for(int lev : levelVals.keySet()) {
-            if(lev % 2 == 0) {
-                List<Integer> lns = levelVals.get(lev);
-                levelVals.replace(lev, lns.reversed());
+    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+        List<List<Integer>> ans = new ArrayList<>();
+        recursion(root, 0);
+
+        for(int i = 0; i < map.keySet().size(); i++) {
+            if(i % 2 == 0) ans.add(map.get(i));
+            else {
+                List<Integer> li = new ArrayList<>(map.get(i));
+                Collections.reverse(li);
+                ans.add(li);
             }
         }
-        return levelVals.values().stream().toList();
+        return ans;
     }
 
-    void traversal(TreeNode root, int level) {
-        if(root == null) return;
+    void recursion(TreeNode cur, int level) {
+        if(cur == null) return;
 
-        levelVals.computeIfAbsent(level, k -> new ArrayList<>()).add(root.val);
-        
-        traversal(root.left, level + 1);
-        traversal(root.right, level + 1);
+        map.computeIfAbsent(level, k -> new ArrayList<>()).add(cur.val);
+        recursion(cur.left, level + 1);
+        recursion(cur.right, level + 1);
     }
 }
