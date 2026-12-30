@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 42.6 MB (Beats 5.72%), 시간: 2 ms (Beats 45.51%), 언어: Java
+메모리: 42.2 MB (Beats 11.09%), 시간: 2 ms (Beats 44.91%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Hash Table, Math, Two Pointers, Floyd's Cycle Finding Algorithm
 
 ### 제출 일자
 
-2026년 12월 20일 10:11:18
+2026년 12월 30일 18:21:22
 
 > 출처: LeetCode, https://leetcode.com/
