@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 48.4 MB (Beats 5.59%), 시간: 151 ms (Beats 8.53%), 언어: Java
+메모리: 47.2 MB (Beats 75.59%), 시간: 54 ms (Beats 10.60%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Array, Dynamic Programming, Greedy
 
 ### 제출 일자
 
-2026년 12월 21일 19:45:01
+2026년 12월 31일 02:11:28
 
 > 출처: LeetCode, https://leetcode.com/
