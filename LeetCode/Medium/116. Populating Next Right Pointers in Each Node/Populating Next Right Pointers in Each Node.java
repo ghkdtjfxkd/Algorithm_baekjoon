@@ -23,27 +23,20 @@ class Node {
 
 class Solution {
     public Node connect(Node root) {
-        con(root, null);
+        conn(root, null);
         return root;
     }
 
-    public void con(Node root, Node parent) {
-        if(root == null) {
-            return;
-        }
+    void conn(Node cur, Node nxt) {
+        if(cur == null) return;
 
-        if(parent != null) {
-            if(root == parent.left) {
-                root.next = parent.right;
-            } else {
-                if(parent.next == null) {
-                    root.next = null;
-                } else {
-                    root.next = parent.next.left;
-                }
-            }
+        cur.next = nxt;
+        conn(cur.left, cur.right);
+        
+        if(nxt != null) {
+            conn(cur.right, cur.next.left);
+        } else {
+            conn(cur.right, null);
         }
-        con(root.left, root);
-        con(root.right, root);
     }
 }
