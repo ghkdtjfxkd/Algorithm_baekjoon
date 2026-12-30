@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 50.7 MB (Beats 38.95%), 시간: 105 ms (Beats 82.74%), 언어: Java
+메모리: 50.9 MB (Beats 14.18%), 시간: 119 ms (Beats 53.25%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Array, Math, Enumeration, Number Theory, Primality Test, Sieve Theory, Prime Num
 
 ### 제출 일자
 
-2026년 12월 20일 18:37:23
+2026년 12월 31일 00:17:38
 
 > 출처: LeetCode, https://leetcode.com/
