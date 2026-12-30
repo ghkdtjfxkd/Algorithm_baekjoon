@@ -15,19 +15,15 @@
  */
 class Solution {
     public boolean isValidBST(TreeNode root) {
-        return isValidSubTree(root.left, Long.MIN_VALUE, root.val) &&
-         isValidSubTree(root.right, root.val, Long.MAX_VALUE);
+        return isValid(root, Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
-    boolean isValidSubTree(TreeNode root, long start, long end) {
-        if(root == null) return true;
+    boolean isValid(TreeNode cur, long l, long r) {
+        if(cur == null) return true;
 
-        boolean isValid = start < root.val && end > root.val;
+        boolean isIn = false;
+        if(cur.val <= l || cur.val >= r) return false;
 
-        if(isValid) {
-            return isValidSubTree(root.left, start, root.val) &&
-         isValidSubTree(root.right, root.val, end);
-        }
-        return false;
+        return isValid(cur.left, l, cur.val) && isValid(cur.right, cur.val, r); 
     }
 }
