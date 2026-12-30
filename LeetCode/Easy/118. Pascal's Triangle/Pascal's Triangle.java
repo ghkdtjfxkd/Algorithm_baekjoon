@@ -1,30 +1,28 @@
-import java.util.*;
-
 class Solution {
-    List<List<Integer>> tri;
     public List<List<Integer>> generate(int numRows) {
-        tri = new ArrayList<>();
+        List<List<Integer>> ans = new ArrayList<>();
+        ans.add(List.of(1));
 
-        fill(1, numRows);
-        return tri;
-    }
-
-    void fill(int cur, int target) {
-        if(cur > target) {
-            return;
-        }
-
-        Integer[] nums = new Integer[cur];
-        nums[0] = 1;
-        if(cur == 1) {
-            tri.add(Arrays.asList(nums));
-        } else {
-            nums[cur - 1] = 1;
-            for(int i = 1; i < nums.length -1; i++) {
-                nums[i] = tri.get(cur - 2).get(i) + tri.get(cur - 2).get(i - 1);
+        for(int i = 1; i < numRows; i++) {
+            List<Integer> prev = ans.get(i - 1);
+            List<Integer> cur = new ArrayList<>();
+            cur.add(1);
+            for(int j = 1; j < i; j++) {
+                cur.add(prev.get(j - 1) + prev.get(j));
             }
-            tri.add(Arrays.asList(nums));
+            cur.add(1);
+            
+            ans.add(cur);
         }
-        fill(cur + 1, target);
+
+        return ans;
     }
 }
+
+/***
+1
+1 1
+1 2 1
+1 3 3 1
+1 4 6 4 1
+*/
