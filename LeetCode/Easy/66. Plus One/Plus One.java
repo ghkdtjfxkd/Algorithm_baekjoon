@@ -1,31 +1,29 @@
-import java.util.*;
 class Solution {
     public int[] plusOne(int[] digits) {
-        int[] ans = new int[digits.length + 1];
+        int[] answer = new int[digits.length + 1];
 
-        int prev = digits[digits.length - 1] + 1;
+        answer[digits.length] = digits[digits.length - 1] + 1;
 
-        if(prev >= 10) {
-            ans[digits.length] = prev - 10;
-            ans[digits.length - 1] += 1;
-        } else {
-            ans[digits.length] = prev;
+        if(answer[digits.length] > 9) {
+            answer[digits.length] -= 10;
+            answer[digits.length - 1] = 1;
         }
 
         for(int i = digits.length - 1; i > 0; i--) {
-            int cur = digits[i - 1] + ans[i];
+            int cur = digits[i - 1] + answer[i];
 
-            if(cur >= 10) {
-                ans[i] = cur - 10;
-                ans[i - 1] += 1;
+            if(cur > 9) {
+                answer[i - 1]++;
+                answer[i] = cur - 10;
             } else {
-                ans[i] = cur;
+                answer[i] = cur;
             }
         }
 
-        if(ans[0] == 0) {
-            return Arrays.copyOfRange(ans, 1, ans.length);
+        if(answer[0] == 0) {
+            return Arrays.copyOfRange(answer, 1, answer.length);
         }
-        return ans;
+
+        return answer;
     }
 }
