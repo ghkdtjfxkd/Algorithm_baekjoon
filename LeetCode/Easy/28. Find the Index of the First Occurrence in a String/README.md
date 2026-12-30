@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 42.7 MB (Beats 20.74%), 시간: 1 ms (Beats 62.64%), 언어: Java
+메모리: 42.4 MB (Beats 67.03%), 시간: 1 ms (Beats 63.97%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Two Pointers, String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algor
 
 ### 제출 일자
 
-2026년 12월 14일 15:54:48
+2026년 12월 30일 20:23:18
 
 > 출처: LeetCode, https://leetcode.com/
