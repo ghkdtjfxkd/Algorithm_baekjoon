@@ -1,32 +1,34 @@
 class Solution {
-
-    int target;
     public String countAndSay(int n) {
-        target = n;
-        return parse(1, "1");
-    }
-
-    String parse(int n, String cur) {
-        if(n == target) {
-            return cur;
-        }
-
-        char pre = cur.charAt(0);
-        int same = 1;
-        String val = "";
+        String s = "1";
+        int left = n;
         
-        for(int i = 1; i < cur.length(); i++) {
-            char c = cur.charAt(i);
+        while(left > 1) {
+            int count = 1;
+            char prev = s.charAt(0);
 
-            if(c == pre) {
-                same++;
-            } else {
-                val = val + String.valueOf(same) + pre;
-                pre = c;
-                same = 1;
+            StringBuilder sb = new StringBuilder();
+
+            for(int i = 1; i < s.length(); i++) {
+                char cur = s.charAt(i);
+
+                if(cur != prev) {
+                    sb.append(count);
+                    sb.append(prev);
+
+                    prev = cur;
+                    count = 1;
+                } else {
+                    count++;
+                }
+
             }
+            sb.append(count);
+            sb.append(prev);
+            
+            s = sb.toString();   
+            left--;
         }
-        val = val + String.valueOf(same) + pre;
-        return parse(n + 1, val);
+        return s;
     }
 }
