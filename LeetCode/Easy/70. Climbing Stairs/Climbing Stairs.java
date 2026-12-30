@@ -1,14 +1,16 @@
 class Solution {
     public int climbStairs(int n) {
-        int fib[] = new int[n + 1];
         if(n < 3) return n;
-    
-        fib[1] = 1;
-        fib[2] = 2;
 
+        int first = 1;
+        int second = 2;
+        int cur = 0;
         for(int i = 3; i <= n; i++) {
-            fib[i] = fib[i - 2] + fib[i - 1];
+            cur = first + second;
+            first = second;
+            second = cur;
         }
-        return fib[n];
+
+        return cur;
     }
 }
