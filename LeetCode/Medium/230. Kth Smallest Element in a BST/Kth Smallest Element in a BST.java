@@ -13,35 +13,26 @@
  *     }
  * }
  */
-import java.util.*;
-
 class Solution {
     public int kthSmallest(TreeNode root, int k) {
         Deque<TreeNode> st = new ArrayDeque<>();
-        st.push(root);
-        
-        while(st.peek().left != null) {
-            st.push(st.peek().left);
-        }
+        TreeNode cur = root;
+        int count = 0;
 
-        int left = k;
-        while(!st.isEmpty()) {
-            TreeNode cur = st.pop();
-            left--;
+        while(cur != null || !st.isEmpty()) {
+            while(cur != null) {
+                st.push(cur);
+                cur = cur.left;
+            }
 
-            if(left == 0) {
+            cur = st.pop();
+            count++;
+            if(count == k) {
                 return cur.val;
             }
 
-            if(cur.right != null) {
-                st.push(cur.right);
-
-                while(st.peek().left != null) {    
-                    st.push(st.peek().left);
-                }
-            }
+            cur = cur.right;
         }
-
-        return root.val;
+        return 0;
     }
 }

@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 46.6 MB (Beats 8.70%), 시간: 1 ms (Beats 42.00%), 언어: Java
+메모리: 46.7 MB (Beats 8.63%), 시간: 1 ms (Beats 41.87%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Tree, Depth-First Search, Binary Search Tree, Binary Tree
 
 ### 제출 일자
 
-2026년 12월 26일 14:46:23
+2026년 12월 31일 00:08:36
 
 > 출처: LeetCode, https://leetcode.com/
