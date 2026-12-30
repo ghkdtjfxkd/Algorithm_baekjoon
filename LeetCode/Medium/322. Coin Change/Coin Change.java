@@ -1,36 +1,36 @@
-import java.util.*;
+import java.util.*; 
 
 class Solution {
-    int[] dp;
-    Set<Integer> set = new HashSet<>();
     public int coinChange(int[] coins, int amount) {
         if(amount == 0) return 0;
 
-        dp = new int[10001];
-        Arrays.fill(dp, -1);
+        int[] dp = new int[amount + 1];
+        int min = Integer.MAX_VALUE;
 
-        for(int coin : coins) {
-            if(coin <= amount){
-                dp[coin] = 1;
-            }
+        for(int c : coins) {
+            if(c > amount) continue;
+            dp[c] = 1;
+            min = Math.min(min, c);
         }
 
-        for(int i = 1; i <= amount; i++) {
-            if(dp[i] == -1) continue;
+        if(amount < min) return -1;
 
+        for(int i = min; i <= amount; i++) {
+            if(dp[i] == 0) continue;
             for(int coin : coins) {
-                if(coin > amount - i) continue;
-                int cur = i + coin;
+                if(coin > amount || i + coin > amount) continue;
 
-                if(dp[cur] == -1) {
-                    dp[cur] = dp[i] + 1;
+                int nxt = i + coin;
+                if(dp[nxt] == 0) {
+                    dp[nxt] = dp[i] + 1;
                 } else {
-                    dp[cur] = Math.min(dp[i] + 1, dp[cur]);
+                    dp[nxt] = Math.min(dp[i] + dp[coin], dp[nxt]);
                 }
+                
+                
             }
         }
 
-        return dp[amount];
+        return dp[amount] == 0 ? -1 : dp[amount];
     }
-
 }
