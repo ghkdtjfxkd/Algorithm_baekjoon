@@ -1,12 +1,12 @@
-import java.util.*;
-
 class Solution {
     int[] origin;
-    int[] mix;
-    Random ran;
+    int[] suff;
+
     public Solution(int[] nums) {
         origin = nums;
-        mix = Arrays.copyOf(nums, nums.length);
+        suff = new int[origin.length];
+
+        for(int i = 0; i < origin.length; i++) suff[i] = origin[i]; 
     }
     
     public int[] reset() {
@@ -14,16 +14,16 @@ class Solution {
     }
     
     public int[] shuffle() {
-        Random random = new Random();
+        Random rand = new Random();
+        for(int i = 0; i < origin.length; i++) {
+            int pick = rand.nextInt(i, origin.length);
 
-        for(int i = mix.length - 1; i > 0; i--) {
-            int idx = random.nextInt(i + 1);
-            int tmp = mix[i];
-            mix[i] = mix[idx];
-            mix[idx] = tmp;
+            int tmp = suff[i];
+            suff[i] = suff[pick];
+            suff[pick] = tmp;
         }
 
-        return mix;
+        return suff;
     }
 }
 
