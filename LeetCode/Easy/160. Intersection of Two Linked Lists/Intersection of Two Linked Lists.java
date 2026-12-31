@@ -9,21 +9,19 @@
  *     }
  * }
  */
-import java.util.*;
 public class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
-        ListNode curA = headA;
-        ListNode curB = headB;
-    
-        Set<ListNode> set = new HashSet<>();
-        while(curA != null) {
-            set.add(curA);
-            curA = curA.next;
-        }
+        Set<ListNode> nodes = new HashSet<>();
 
-        while(curB != null) {
-            if(set.contains(curB)) return curB;
-            curB = curB.next;
+        ListNode cur = headA;
+        while(cur != null) {
+            nodes.add(cur);
+            cur = cur.next;
+        }
+        cur = headB;
+        while(cur != null) {
+            if(nodes.contains(cur)) return cur;
+            cur = cur.next;
         }
 
         return null;
