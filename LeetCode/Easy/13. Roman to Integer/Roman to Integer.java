@@ -13,28 +13,19 @@ class Solution {
         );
         
         int ans = 0;
+        int idx = -1;
+        for(int i = 0; i < s.length() - 1; i++) {
+            int cur = map.get(s.charAt(i));
+            int nxt = map.get(s.charAt(i + 1));
 
-        int ci = 0;
-        int ni = 1;
-
-        while(ci < s.length() -1) {
-            int cur = map.get(s.charAt(ci));
-            int nxt = map.get(s.charAt(ni));    
-
-            if(cur < nxt) {
+            if(cur >= nxt) ans += cur;
+            else {
                 ans += nxt - cur;
-                ci++;
-            } else {
-                ans += cur;
+                idx = i + 1;
+                i++;
             }
-            ci++;
-            ni = ci + 1;
-        }
-
-        if(ci != s.length()) {
-            ans += map.get(s.charAt(ci));
         }
         
-        return ans;
+        return idx == s.length() - 1 ? ans : ans + map.get(s.charAt(s.length() - 1));
     }
 }
