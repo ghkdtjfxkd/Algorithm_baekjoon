@@ -1,24 +1,29 @@
-import java.util.*;
 class Solution {
     List<List<Integer>> ans;
     public List<List<Integer>> subsets(int[] nums) {
         ans = new ArrayList<>();
-        for(int i = 0; i <= nums.length; i++) {
-            recursion(i, 0, nums, new ArrayList<>());
+        ans.add(new ArrayList<>());
+
+        for(int i = 1; i <= nums.length; i++) {            
+            for(int j = 0; j < nums.length; j++) {
+                List<Integer> list = new ArrayList<>();
+                list.add(nums[j]);
+                subset(i - 1, j, list, nums);
+            }
         }
         return ans;
     }
 
-    void recursion(int left, int idx, int[] nums, List<Integer> li) {
-        if(left == 0) {
-            ans.add(new ArrayList<>(li));
-            return;            
+    void subset(int size, int idx, List<Integer> list, int[] nums) {
+        if(size == 0) {
+            ans.add(list);
+            return;
         }
 
-        for(int i = idx; i < nums.length; i++) {
-            li.add(nums[i]);
-            recursion(left -1, i + 1, nums, li);
-            li.remove(li.size() - 1);
+        for(int i = idx + 1; i < nums.length - size + 1; i++) {
+            List<Integer> cur = new ArrayList<>(list);
+            cur.add(nums[i]);
+            subset(size - 1, i, cur, nums);
         }
     }
 }
