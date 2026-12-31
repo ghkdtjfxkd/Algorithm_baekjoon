@@ -1,24 +1,23 @@
-import java.util.*;
-
 class Solution {
-    List<String> set = new ArrayList<>();
-
+    List<String> ans;
     public List<String> generateParenthesis(int n) {
-        backtracking("(", 1, 0, n);
-        return set;
+        ans = new ArrayList<>();
+
+        bt("(", 1, 0, n);
+        return ans;
     }
 
-    void backtracking(String cur, int left, int right, int n) {
+    void bt(String cur, int l, int r, int n) {
         if(cur.length() == 2 * n) {
-            if(left == right) {
-                set.add(cur);
-            }
+            ans.add(cur);
             return;
         }
 
-        if(left < right || left > n) return;
+        if(l < r) return;
 
-        backtracking(cur + ")", left, right + 1, n);
-        backtracking(cur + "(", left + 1, right, n);
+        if(l < n) {
+            bt(cur + "(", l + 1, r, n);
+        }
+        bt(cur + ")", l, r + 1, n); 
     }
 }
