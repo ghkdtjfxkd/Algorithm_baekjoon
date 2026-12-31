@@ -1,8 +1,9 @@
 class Solution {
-    List<String> ans = new ArrayList<>();
+    List<String> ans;
     String[] letters = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
         
     public List<String> letterCombinations(String digits) {
+        ans = new ArrayList<>();
         bt("", 0, digits);
         return ans;
     }
