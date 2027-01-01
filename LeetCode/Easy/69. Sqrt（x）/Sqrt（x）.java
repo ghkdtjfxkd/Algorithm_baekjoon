@@ -1,18 +1,22 @@
 class Solution {
     public int mySqrt(int x) {
-        int l = 0; 
-        int r = x;
+        if(x == 0 || x == 1) return x;
 
-        while(l < r) {
-            int mid = (l + r + 1) >>> 1;
+        long start = 1;
+        long end = (long) x + 1;
 
-            if((long) mid * mid > x) {
-                r = mid - 1;
+        while(start < end) {
+            long mid = start + (end - start) / 2;
+
+            long nxt = (mid) * (mid);
+
+            if(nxt <= x) {
+                start = mid + 1;
             } else {
-                l = mid;
+                end = mid;
             }
         }
-        
-        return l;
+
+        return (int) start - 1;
     }
 }
