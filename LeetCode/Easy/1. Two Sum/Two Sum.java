@@ -1,18 +1,16 @@
-import java.util.*;
-
 class Solution {
     public int[] twoSum(int[] nums, int target) {
-        Map<Integer, Integer> diffs = new HashMap<>();
+        Map<Integer, Integer> map = new HashMap<>();
 
         for(int i = 0; i < nums.length; i++) {
             int cur = nums[i];
-            if(diffs.containsKey(target - cur)) {
-                return new int[] {i, diffs.get(target - cur)};
+            if(map.containsKey(cur)) {
+                return new int[] {map.get(cur), i};
             } else {
-                diffs.put(cur, i);
+                map.put(target - cur, i);
             }
         }
 
-        return new int[] {};        
+        return new int[] {};
     }
 }
