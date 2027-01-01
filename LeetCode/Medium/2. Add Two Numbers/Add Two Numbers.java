@@ -8,68 +8,52 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
-import java.util.*;
-
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
-        int[] arr1 = reversed(l1);
-        int[] arr2 = reversed(l2);
+        List<Integer> nodes = new ArrayList<>();
 
-        int max = Math.max(arr1.length, arr2.length);
-        int len1 = arr1.length;
-        int len2 = arr2.length;
-        
-        int[] combined = new int[max + 1];
+        ListNode cur = l1;
+        int len1 = 0;
 
-        for(int i = 0; i < max; i++) {
-            if(i <= arr1.length - 1) {
-                combined[i] += arr1[i];
-            } 
+        while(cur != null) {
+            len1++;
+            nodes.add(cur.val);
+            cur = cur.next;
+        }
 
-            if(i <= arr2.length - 1) {
-                combined[i] += arr2[i];
+        cur = l2;
+
+        int idx = 0;
+        while (cur != null) {
+            if(idx >= nodes.size()) {
+                nodes.add(0);
             }
+            int num = nodes.get(idx) + cur.val;
+            nodes.set(idx, num);
+            cur = cur.next;
+            idx++;
+        }
 
-            if(combined[i] >= 10) {
-                combined[i] -= 10;
-                combined[i + 1] = 1;
+        for(int i = 0; i < nodes.size() - 1; i++) {
+            int n = nodes.get(i);
+            if(n > 9) {
+                nodes.set(i, n - 10);
+                nodes.set(i + 1, nodes.get(i + 1) + 1); 
             }
         }
 
-        ListNode head = new ListNode(combined[0]);
-        ListNode cur = head;
-
-        int end = max;
-        if(combined[max] == 0) {
-            end = max - 1;
+        if(nodes.getLast() > 9) {
+            nodes.set(nodes.size() - 1, nodes.getLast() - 10);
+            nodes.add(1);
         }
 
-        for(int i = 1; i <= end; i++) {
-            cur.next = new ListNode(combined[i]);
+        ListNode head = new ListNode(nodes.get(0));
+        cur = head;
+        for(int i = 1; i < nodes.size(); i++) {
+            cur.next = new ListNode(nodes.get(i));
             cur = cur.next;
         }
 
         return head;
-    }
-
-    int[] reversed(ListNode head) {
-        int n = 0;
-        ListNode cur = head;
-
-        while(cur != null) {
-            n++;
-            cur = cur.next;
-        }
-
-        int[] arr = new int[n];
-        cur = head;
-        n = 0;
-
-        while(cur != null) {
-            arr[n++] = cur.val;
-            cur = cur.next;
-        }
-
-        return arr;
     }
 }

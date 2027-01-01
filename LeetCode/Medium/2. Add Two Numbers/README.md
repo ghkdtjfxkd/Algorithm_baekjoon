@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 46 MB (Beats 54.00%), 시간: 3 ms (Beats 45.66%), 언어: Java
+메모리: 46.5 MB (Beats 8.86%), 시간: 4 ms (Beats 2.53%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Linked List, Math, Recursion
 
 ### 제출 일자
 
-2026년 12월 22일 20:47:43
+2027년 01월 01일 17:14:49
 
 > 출처: LeetCode, https://leetcode.com/
