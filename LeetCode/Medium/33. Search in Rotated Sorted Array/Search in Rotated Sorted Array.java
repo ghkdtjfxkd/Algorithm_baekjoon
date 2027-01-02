@@ -14,12 +14,7 @@ class Solution {
                 r = mid;
             }
         }
-
-        int right = search(rot, nums.length -1, nums, target);
-
-
-        if(target < nums[rot]) return -1;
-
+        
         if(target > nums[nums.length - 1]) return search(0, rot, nums, target);
 
         return search(rot, nums.length -1, nums, target);
