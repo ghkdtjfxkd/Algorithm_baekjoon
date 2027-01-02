@@ -14,7 +14,7 @@ class Solution {
                 r = mid;
             }
         }
-        
+
         if(target > nums[nums.length - 1]) return search(0, rot, nums, target);
 
         return search(rot, nums.length -1, nums, target);
@@ -27,14 +27,7 @@ class Solution {
 
         while(l <= r) {
             int mid = l + (r - l) / 2;
-        //     if (nums[mid] >= target) {
-        //         ans = mid;
-        //         r = mid - 1;
-        //     } else {
-        //         l = mid + 1;
-        //     }
-        // }
-        // return ans;
+
             if(nums[mid] == target) {
                 return mid;   
             } else if(nums[mid] > target) {

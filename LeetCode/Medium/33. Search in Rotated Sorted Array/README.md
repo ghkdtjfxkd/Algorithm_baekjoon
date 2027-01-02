@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 43.3 MB (Beats 42.96%), 시간: 0 ms (Beats 100.00%), 언어: Java
+메모리: 43.5 MB (Beats 13.07%), 시간: 1 ms (Beats 6.34%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Array, Binary Search
 
 ### 제출 일자
 
-2027년 01월 02일 18:14:07
+2027년 01월 02일 18:14:29
 
 > 출처: LeetCode, https://leetcode.com/
