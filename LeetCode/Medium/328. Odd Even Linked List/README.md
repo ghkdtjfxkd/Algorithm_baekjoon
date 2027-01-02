@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 46.2 MB (Beats 6.36%), 시간: 1 ms (Beats 8.93%), 언어: Java
+메모리: 46 MB (Beats 32.78%), 시간: 0 ms (Beats 100.00%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Linked List
 
 ### 제출 일자
 
-2026년 12월 22일 21:57:54
+2027년 01월 02일 17:20:32
 
 > 출처: LeetCode, https://leetcode.com/

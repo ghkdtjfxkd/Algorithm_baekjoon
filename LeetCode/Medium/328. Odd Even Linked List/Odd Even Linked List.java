@@ -10,42 +10,37 @@
  */
 class Solution {
     public ListNode oddEvenList(ListNode head) {
+        int count = 0;
         ListNode cur = head;
-
-        if(cur == null || cur.next == null) return head;
-
         ListNode odd = null;
         ListNode even = null;
-        ListNode firstOdd = null;
-        ListNode firstEven = null;
-
-        int idx = 0;
+        ListNode initEven = null;
 
         while(cur != null) {
-            idx++;
-            ListNode tmp = cur.next;
-
-            if(idx % 2 == 0) {
-                if(even == null) {
-                    even = cur;
-                    firstEven = cur;
-                }
-                even.next = cur;
-                even = cur;
-            } else {
+            count++;
+            if(count % 2 != 0) {
                 if(odd == null) {
                     odd = cur;
-                    firstOdd = cur;
+                } else {
+                    odd.next = cur;
+                    odd = cur;
                 }
-                odd.next = cur;
-                odd = cur;
+            } else {
+                if(even == null) {
+                    even = cur;
+                    initEven = even;
+                } else {
+                    even.next = cur;
+                    even = cur;
+                }
             }
-            cur = tmp;
+            cur = cur.next;
         }
-
-        even.next = null;
-        odd.next = firstEven;
-
-        return firstOdd;
+        if(count == 0) return null;
+        
+        if(even != null) even.next = null;
+        odd.next = initEven;
+        
+        return head;
     }
 }
