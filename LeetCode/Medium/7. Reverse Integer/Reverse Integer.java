@@ -1,18 +1,29 @@
 class Solution {
     public int reverse(int x) {
-        int ans = 0;
+        String s = String.valueOf(x);
 
-        while(x != 0) {
-            int digit = x % 10;
-            x /= 10;
-
-            if(ans > Integer.MAX_VALUE / 10 || ans < Integer.MIN_VALUE / 10) {
-                return 0;
-            }
-
-            ans = ans * 10 + digit;
+        int sign = 1;
+        int start = 0;
+        if(x < 0) {
+            sign = -1;
+            start = 1;
+            s = s.substring(1, s.length());
         }
-        
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(s);
+        sb.reverse();
+
+        s = sb.toString();
+
+        int ans = 0;
+        for(int i = 0; i < s.length(); i++) {
+            int cur = (s.charAt(i) - '0') * sign;
+            if(ans + cur> Integer.MAX_VALUE / 10 + cur) return 0;
+            
+            if(ans + cur < Integer.MIN_VALUE / 10 + cur) return 0;
+            ans = ans * 10 + cur; 
+        }
         return ans;
     }
 }
